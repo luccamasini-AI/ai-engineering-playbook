@@ -2,6 +2,10 @@
 
 Ferramentas de IA Generativa multiplicam velocidade de entrega, mas criam risco crítico de **caixa-preta (black-box engineering)** se o desenvolvedor não dominar a arquitetura gerada. Este protocolo elimina esse risco.
 
+## 0. Bootstrap Obrigatório do Playbook (Início de Projeto e Auditorias)
+- **Ativação no Passo 1:** Em todo novo projeto, imediatamente após o prompt inicial de escopo, é obrigatória a aplicação das regras deste **Playbook** (`ai-engineering-playbook`) antes da escrita de código ou criação de infraestrutura.
+- **Auditoria Contínua:** Toda solicitação de auditoria de código, repositório, portfólio ou entrega deve usar este Playbook + `scripts/repo_guard.py` como régua mínima obrigatória.
+
 ## 1. Anti-Blackbox (Domínio do "Porquê")
 - Nenhum código gerado ou refatorado com auxílio de IA é considerado concluído até que as decisões arquiteturais centrais sejam compreendidas e justificáveis:
   - Por que determinado banco/framework foi escolhido?

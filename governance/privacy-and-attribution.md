@@ -9,6 +9,7 @@ Repositórios públicos fazem parte da reputação profissional do engenheiro e 
 ## 2. Sanitização Obrigatória de Dados Pessoais de Terceiros (PII)
 Antes de tornar público qualquer projeto acadêmico ou corporativo:
 - **Remover identificadores pessoais de terceiros:** matrículas/RMs acadêmicos (`RM 56xxxx`), CPFs, telefones pessoais, endereços residenciais e e-mails privados sem consentimento explícito.
+- **Minimização de Exposição em Perfis Públicos:** Nunca publicar informações sensíveis em perfis públicos de plataformas técnicas (como localização física/endereço ou telefone pessoal no GitHub). Expor apenas nome profissional, bio técnica e canais públicos profissionais (LinkedIn/site/e-mail profissional).
 - **Preservar os créditos limpos:** manter nomes dos integrantes da equipe (ou links públicos de GitHub/LinkedIn quando autorizados), removendo os números de identificação.
 - **Segregação de Repositório Privado vs. Público:** Estratégias pessoais de carreira, currículos com telefone pessoal, anotações de mentoria e diagnósticos internos de entrevista devem residir **exclusivamente em repositório privado**, nunca misturados a repositórios públicos de engenharia.
 
