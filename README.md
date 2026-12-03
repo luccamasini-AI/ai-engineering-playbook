@@ -45,7 +45,8 @@ O scanner verifica e bloqueia automaticamente (exit code `1`):
 
 ## Ciclo de Evolução Contínua (Incident-Driven Governance)
 
-Todo alerta crítico descoberto em auditoria, revisão de código ou incidente operacional segue este fluxo obrigatório:
+Todo alerta crítico descoberto em auditoria, revisão de código ou incidente operacional segue este fluxo eterno e obrigatório:
 1. **Conter o risco imediato** (ex: revogar credencial, remover artefato, sanitizar PII).
 2. **Codificar a prevenção** criando ou atualizando a regra correspondente neste playbook.
 3. **Automatizar a detecção** no `repo_guard.py` sempre que o risco for verificável estaticamente.
+4. **Sincronizar local e remoto** com commit e `git push` em `luccamasini-AI/ai-engineering-playbook`, mantendo o playbook global sempre atualizado para todo projeto futuro.
