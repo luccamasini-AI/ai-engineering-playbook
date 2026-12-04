@@ -97,7 +97,24 @@ PLACEHOLDER_MARKERS = (
     "gemini_api_key",
 )
 
-RM_PII_PATTERN = re.compile(r"\bRM\s*[:\-]?\s*\d{5,6}\b", re.IGNORECASE)
+RM_PII_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    (
+        "Prefixed RM identifier",
+        re.compile(r"\bRM\s*[:=\-]?\s*['\"]?\d{5,6}['\"]?\b", re.IGNORECASE),
+    ),
+    (
+        "Structured RM field (JSON/YAML)",
+        re.compile(r"['\"]?rm['\"]?\s*[:=]\s*['\"]\d{5,6}['\"]", re.IGNORECASE),
+    ),
+    (
+        "Parenthesized RM after name",
+        re.compile(r"\b[A-ZÀ-Ý][a-zà-ý]{2,}\s*\(\s*(?:RM\s*)?5\d{5}\s*\)"),
+    ),
+    (
+        "Bare RM in team/member list",
+        re.compile(r"(?m)^\s*['\"]?\s*[-*•]\s*[A-ZÀ-Ý][A-Za-zÀ-ÿ\s]{3,50}\s+5\d{5}\b"),
+    ),
+)
 
 
 @dataclass(frozen=True)
@@ -127,8 +144,10 @@ def scan_text_content(file_path: Path, relative_path: str) -> list[AuditFinding]
             redacted = f"{matched_value[:8]}... (len={len(matched_value)})"
             findings.append(AuditFinding("SECRET", relative_path, f"{secret_name}: {redacted}"))
 
-    if RM_PII_PATTERN.search(content):
-        findings.append(AuditFinding("PII_RM", relative_path, "Numeric FIAP RM identifier detected"))
+    for pattern_label, rm_regex in RM_PII_PATTERNS:
+        if rm_regex.search(content):
+            findings.append(AuditFinding("PII_RM", relative_path, f"Numeric FIAP RM detected ({pattern_label})"))
+            break
 
     return findings
 
